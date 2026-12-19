@@ -14,6 +14,12 @@
 # limitations under the License.
 #
 
+# When adding a module to this block, you must also add it to the deps of the
+# `system_image_defaults` module in target/product/generic/Android.bp.
+# See tools/filelistdiff/README.md for more details.
+#
+# LINT.IfChange
+
 # This is the list of modules that are specific to products that have telephony
 # hardware, and install on the system partition.
 
@@ -34,5 +40,7 @@ PRODUCT_PACKAGES += \
     CallLogBackup \
     preinstalled-packages-platform-telephony-system.xml
 endif #TARGET_NO_TELEPHONY
+
+# LINT.ThenChange(/target/product/generic/Android.bp)
 
 PRODUCT_COPY_FILES := \
